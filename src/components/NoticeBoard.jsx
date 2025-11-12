@@ -1,0 +1,130 @@
+import infoImage from '../images/info.jpg';
+
+const NoticeBoard = () => {
+  const notices = [
+    {
+      id: 1,
+      image: infoImage,
+      title: 'ग्रामपंचायत सूचना फलक 1',
+      description: 'गावामध्ये रस्त्याचे काम सुरु आहे गावातील काही रस्त्यांवर काम सुरु आहे, त्यामुळे तिथून जाणे पूर्णपणे टाळावे. कामाच्या ठिकाणी...',
+      date: '22 Sep 2025',
+      category: 'सूचना फलक',
+      village: 'वडाळीभोई'
+    },
+    {
+      id: 2,
+      image: infoImage,
+      title: 'ग्रामपंचायत सूचना फलक 2',
+      description: 'आरोग्य संबंधित सूचना ताप, सर्दी किंवा इतर आजार असल्यास त्वरित जवळच्या रुग्णालयाशी किंवा आरोग्य केंद्राशी संपर्क साधावा. वैयक्तिक...',
+      date: '22 Sep 2025',
+      category: 'सूचना फलक',
+      village: 'वडाळीभोई'
+    },
+    {
+      id: 3,
+      image: infoImage,
+      title: 'ग्रामपंचायत सूचना फलक 3',
+      description: 'विजेचे काम संबंधित सूचना गावातील काही भागात विजेचे काम सुरु आहे, त्यामुळे विद्युत पुरवठा तात्पुरता बंद राहू शकतो...',
+      date: '22 Sep 2025',
+      category: 'सूचना फलक',
+      village: 'वडाळीभोई'
+    }
+  ];
+
+  return (
+    <section className="py-20 bg-gradient-to-b from-white via-gray-50 to-white">
+      <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto">
+          {/* Dotted Line */}
+          <div className="flex justify-center mb-6 animate-fade-in">
+            <div className="w-40 h-1 bg-gradient-to-r from-transparent via-teal-400 to-transparent rounded-full"></div>
+          </div>
+
+          {/* Sub-heading */}
+          <p className="text-sm text-gray-500 text-center mb-3 font-semibold uppercase tracking-wider">माहिती</p>
+
+          {/* Main Heading */}
+          <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-16 text-gradient animate-slide-up">
+            सूचना फलक
+          </h2>
+
+          {/* Notice Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+            {notices.map((notice, index) => (
+              <div 
+                key={notice.id}
+                className="group bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                {/* Image Container */}
+                <div className="relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10"></div>
+                  <img 
+                    src={notice.image} 
+                    alt={notice.title} 
+                    className="w-full h-[280px] object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  {/* Avatar Icon Overlapping Bottom-Left */}
+                  <div className="absolute bottom-4 left-4 w-14 h-14 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full border-3 border-white flex items-center justify-center shadow-xl z-20 group-hover:scale-110 transition-transform duration-300">
+                    <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  {/* Category Badge */}
+                  <div className="absolute top-4 right-4 z-20">
+                    <span className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-bold text-teal-700 shadow-lg">
+                      {notice.category}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Metadata Bar */}
+                <div className="px-6 pt-5 pb-3">
+                  <div className="flex flex-wrap items-center gap-4 text-xs">
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-teal-50 rounded-full">
+                      <svg className="w-4 h-4 text-teal-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                      </svg>
+                      <span className="font-semibold text-teal-700">{notice.village}</span>
+                    </div>
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-blue-50 rounded-full">
+                      <svg className="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
+                      </svg>
+                      <span className="font-semibold text-blue-700">{notice.date}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Notice Title */}
+                <div className="px-6 pb-4">
+                  <h3 className="text-xl md:text-2xl font-extrabold text-gray-800 mb-3 group-hover:text-teal-700 transition-colors duration-300 leading-tight">
+                    {notice.title}
+                  </h3>
+                </div>
+
+                {/* Description */}
+                <div className="px-6 pb-8">
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed line-clamp-3">
+                    {notice.description}
+                  </p>
+                  <div className="mt-4 pt-4 border-t border-gray-100">
+                    <a href="#" className="inline-flex items-center gap-2 text-teal-600 hover:text-teal-700 font-semibold text-sm group-hover:gap-3 transition-all duration-300">
+                      <span>अधिक वाचा</span>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default NoticeBoard;
+
